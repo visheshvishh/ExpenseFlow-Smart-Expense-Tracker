@@ -31,16 +31,3 @@ expenseflow/
 
 ## Data and privacy
 Transactions and budgets are stored in this browser using LocalStorage. They are not synchronized between devices and may be removed when browser site data is cleared. Export a CSV backup before clearing browser data.
-
-## Important notes
-- This is a portfolio/learning project, not a bank, accounting product or regulated financial service.
-- The dashboard calculates balance and net savings as total recorded income minus total recorded expenses.
-- Monthly budgets compare the current calendar month's expenses against each category's configured limit.
-- The charts and icons load from CDNs, so an internet connection is needed for those assets.
-
-## Portfolio talking points
-- Used reusable rendering functions to keep dashboard sections in sync with one source of transaction data.
-- Used LocalStorage for persistence and defensive JSON parsing for stored data.
-- Used event delegation for transaction and budget row actions.
-- Used Chart.js to render charts from calculated transaction aggregates.
-- Added input validation, escaped user-entered content, delete confirmations and toast feedback.
