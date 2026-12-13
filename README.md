@@ -1,4 +1,8 @@
 # ExpenseFlow — Smart Expense Tracker
+<img width="1849" height="893" alt="Screenshot 2026-12-13 161033" src="https://github.com/user-attachments/assets/b684fd90-6e5e-41b2-8d56-c94e144f9c16" />
+<img width="1551" height="782" alt="Screenshot 2026-12-13 161044" src="https://github.com/user-attachments/assets/d779bd1d-044c-4d13-b596-b10384aa6e58" />
+<img width="1559" height="786" alt="Screenshot 2026-12-13 161107" src="https://github.com/user-attachments/assets/ad618866-36d4-423c-8d33-516966fe4ead" />
+<img width="1512" height="822" alt="Screenshot 2026-12-13 161114" src="https://github.com/user-attachments/assets/cf0f097c-02ab-4f06-b108-9b9afcbbf19f" />
 
 ExpenseFlow is a responsive, local-first personal finance dashboard built with HTML, CSS, vanilla JavaScript, Chart.js and LocalStorage.
 
