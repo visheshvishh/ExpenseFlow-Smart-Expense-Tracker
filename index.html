@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f9f7">
+  <meta name="description" content="ExpenseFlow — a clear, thoughtful way to manage your money.">
+  <title>ExpenseFlow — Personal Finance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.468.0/lucide.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="ExpenseFlow home">
+        <span class="brand-mark"><i data-lucide="wallet"></i></span><span>ExpenseFlow<span class="brand-dot">.</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="overview"><i data-lucide="layout-dashboard"></i><span>Overview</span></button>
+        <button class="nav-link" data-page="transactions"><i data-lucide="arrow-left-right"></i><span>Transactions</span><span class="nav-count" id="navTransactionCount">0</span></button>
+        <button class="nav-link" data-page="analytics"><i data-lucide="chart-no-axes-combined"></i><span>Analytics</span></button>
+        <button class="nav-link" data-page="budgets"><i data-lucide="target"></i><span>Budgets</span></button>
+      </nav>
+      <div class="workspace-label tools-label">PREFERENCES</div>
+      <nav class="main-nav">
+        <button class="nav-link" data-page="settings"><i data-lucide="settings-2"></i><span>Settings</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="profile">
+          <div class="avatar">VV</div><div class="profile-copy"><strong>Vishesh</strong><span>Personal account</span></div>
+          <button class="icon-button tiny" aria-label="Profile options"><i data-lucide="more-horizontal"></i></button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menuToggle" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+        <div class="breadcrumb"><span>Workspace</span><i data-lucide="chevron-right"></i><strong id="breadcrumbTitle">Overview</strong></div>
+        <div class="topbar-actions">
+          <div class="date-display"><i data-lucide="calendar-days"></i><span id="todayDate"></span></div>
+          <button class="icon-button notification-button" id="notificationBtn" aria-label="Notifications"><i data-lucide="bell"></i><span class="notification-dot"></span></button>
+          <button class="button button-primary add-transaction" id="openTransactionModal"><i data-lucide="plus"></i><span>Add transaction</span></button>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page-section active" id="page-overview">
+          <div class="page-heading">
+            <div><div class="eyebrow">SUNDAY, YOUR FINANCES AT A GLANCE</div><h1>Good afternoon, Vishesh <span class="heading-spark">✦</span></h1><p>Here's what's happening with your money.</p></div>
+            <button class="button button-secondary" id="overviewExport"><i data-lucide="download"></i> Export report</button>
+          </div>
+          <div class="summary-grid">
+            <article class="summary-card balance-card">
+              <div class="summary-top"><span>Total balance</span><span class="summary-icon"><i data-lucide="wallet"></i></span></div>
+              <div class="summary-value" id="totalBalance">₹0</div>
+              <div class="summary-foot"><span class="status-pill positive"><i data-lucide="trending-up"></i> Available now</span><span class="muted">Across all activity</span></div>
+            </article>
+            <article class="summary-card">
+              <div class="summary-top"><span>Total income</span><span class="summary-icon income-icon"><i data-lucide="arrow-down-left"></i></span></div>
+              <div class="summary-value" id="totalIncome">₹0</div>
+              <div class="summary-foot"><span class="status-pill positive"><i data-lucide="trending-up"></i> Money in</span><span class="muted">All recorded income</span></div>
+            </article>
+            <article class="summary-card">
+              <div class="summary-top"><span>Total expenses</span><span class="summary-icon expense-icon"><i data-lucide="arrow-up-right"></i></span></div>
+              <div class="summary-value" id="totalExpenses">₹0</div>
+              <div class="summary-foot"><span class="status-pill neutral"><i data-lucide="activity"></i> Money out</span><span class="muted">All recorded spending</span></div>
+            </article>
+            <article class="summary-card">
+              <div class="summary-top"><span>Net savings</span><span class="summary-icon savings-icon"><i data-lucide="piggy-bank"></i></span></div>
+              <div class="summary-value" id="totalSavings">₹0</div>
+              <div class="summary-foot"><span class="status-pill positive"><i data-lucide="shield-check"></i> Net position</span><span class="muted">Income minus expenses</span></div>
+            </article>
+          </div>
+
+          <div class="analytics-grid">
+            <article class="panel monthly-panel">
+              <div class="panel-heading"><div><h2>Monthly overview</h2><p>Income and expenses over the last 6 months</p></div><span class="chart-legend"><span><i class="legend-dot green"></i>Income</span><span><i class="legend-dot pale"></i>Expenses</span></span></div>
+              <div class="chart-wrap"><canvas id="monthlyChart" aria-label="Monthly income and expenses chart"></canvas></div>
+            </article>
+            <article class="panel breakdown-panel">
+              <div class="panel-heading"><div><h2>Expense breakdown</h2><p>Where your money goes</p></div><button class="icon-button tiny" data-go="analytics" aria-label="View analytics"><i data-lucide="arrow-up-right"></i></button></div>
+              <div class="donut-area"><div class="donut-wrap"><canvas id="categoryChart" aria-label="Expense categories chart"></canvas><div class="donut-center"><strong id="donutTotal">₹0</strong><span>Total spent</span></div></div></div>
+              <div class="category-legend" id="categoryLegend"><div class="empty-mini">Add expenses to see your breakdown.</div></div>
+            </article>
+          </div>
+
+          <article class="panel transactions-panel">
+            <div class="panel-heading"><div><h2>Recent transactions</h2><p>Your latest money movements</p></div><button class="text-action" data-go="transactions">View all <i data-lucide="arrow-right"></i></button></div>
+            <div class="table-scroll"><table class="transaction-table"><thead><tr><th>TRANSACTION</th><th>CATEGORY</th><th>DATE</th><th>AMOUNT</th><th></th></tr></thead><tbody id="recentTransactions"></tbody></table></div>
+            <div class="empty-state hidden" id="recentEmpty"><div class="empty-icon"><i data-lucide="receipt-text"></i></div><strong>Your activity starts here</strong><p>Add your first transaction or load demo data to explore ExpenseFlow.</p><button class="button button-primary" id="emptyAddBtn"><i data-lucide="plus"></i> Add transaction</button></div>
+          </article>
+        </section>
+
+        <section class="page-section" id="page-transactions">
+          <div class="page-heading"><div><div class="eyebrow">YOUR MONEY, ORGANIZED</div><h1>Transactions</h1><p>Track every rupee coming in and going out.</p></div><button class="button button-primary" id="transactionsAddBtn"><i data-lucide="plus"></i> Add transaction</button></div>
+          <article class="panel full-panel">
+            <div class="filter-toolbar">
+              <label class="search-field"><i data-lucide="search"></i><input id="transactionSearch" type="search" placeholder="Search transactions..." aria-label="Search transactions"></label>
+              <select id="typeFilter" aria-label="Filter by type"><option value="all">All types</option><option value="income">Income</option><option value="expense">Expenses</option></select>
+              <select id="categoryFilter" aria-label="Filter by category"><option value="all">All categories</option></select>
+              <select id="sortFilter" aria-label="Sort transactions"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select>
+            </div>
+            <div class="table-scroll"><table class="transaction-table"><thead><tr><th>TRANSACTION</th><th>TYPE</th><th>CATEGORY</th><th>DATE</th><th>AMOUNT</th><th>ACTIONS</th></tr></thead><tbody id="allTransactions"></tbody></table></div>
+            <div class="empty-state hidden" id="transactionsEmpty"><div class="empty-icon"><i data-lucide="search-x"></i></div><strong>No transactions found</strong><p>Try changing your search or filters, or add a new transaction.</p><button class="button button-secondary" id="clearFiltersBtn">Clear filters</button></div>
+            <div class="table-footer"><span id="transactionCountLabel">Showing 0 transactions</span><button class="text-action" id="exportCsvBtn"><i data-lucide="file-spreadsheet"></i> Export CSV</button></div>
+          </article>
+        </section>
+
+        <section class="page-section" id="page-analytics">
+          <div class="page-heading"><div><div class="eyebrow">MAKE SENSE OF YOUR SPENDING</div><h1>Analytics</h1><p>Understand your habits and make more intentional decisions.</p></div></div>
+          <div class="analytics-grid analytics-page-grid">
+            <article class="panel"><div class="panel-heading"><div><h2>Cash flow</h2><p>Income vs expenses by month</p></div><span class="chart-legend"><span><i class="legend-dot green"></i>Income</span><span><i class="legend-dot pale"></i>Expenses</span></span></div><div class="chart-wrap large-chart"><canvas id="monthlyChartFull"></canvas></div></article>
+            <article class="panel"><div class="panel-heading"><div><h2>Spending by category</h2><p>Expense distribution</p></div></div><div class="chart-wrap large-chart"><canvas id="categoryChartFull"></canvas></div></article>
+          </div>
+          <div class="summary-grid insight-grid"><article class="summary-card"><div class="summary-top"><span>Average monthly spend</span><span class="summary-icon expense-icon"><i data-lucide="calendar-range"></i></span></div><div class="summary-value" id="averageSpend">₹0</div><div class="summary-foot"><span class="muted">Based on the last 6 months</span></div></article><article class="summary-card"><div class="summary-top"><span>Top spending category</span><span class="summary-icon"><i data-lucide="award"></i></span></div><div class="summary-value compact-value" id="topCategory">—</div><div class="summary-foot"><span class="muted" id="topCategoryAmount">No spending data yet</span></div></article></div>
+        </section>
+
+        <section class="page-section" id="page-budgets">
+          <div class="page-heading"><div><div class="eyebrow">SPEND WITH INTENTION</div><h1>Budgets</h1><p>Set monthly limits and keep your goals in sight.</p></div><button class="button button-primary" id="addBudgetBtn"><i data-lucide="plus"></i> Set a budget</button></div>
+          <div class="budget-summary-grid"><article class="budget-summary"><span>Monthly budget</span><strong id="budgetTotal">₹0</strong></article><article class="budget-summary"><span>Spent this month</span><strong id="budgetSpent">₹0</strong></article><article class="budget-summary"><span>Remaining</span><strong id="budgetRemaining">₹0</strong></article></div>
+          <div class="section-subheading"><div><h2>Category budgets</h2><p>Progress resets automatically each month.</p></div></div>
+          <div class="budget-grid" id="budgetGrid"></div>
+          <div class="empty-state hidden budget-empty" id="budgetEmpty"><div class="empty-icon"><i data-lucide="target"></i></div><strong>No budgets set up yet</strong><p>Create a category budget to start keeping your spending on track.</p><button class="button button-primary" id="budgetEmptyBtn"><i data-lucide="plus"></i> Create your first budget</button></div>
+        </section>
+
+        <section class="page-section" id="page-settings">
+          <div class="page-heading"><div><div class="eyebrow">MAKE EXPENSEFLOW YOURS</div><h1>Settings</h1><p>Manage your local finance workspace.</p></div></div>
+          <article class="panel settings-panel"><div class="settings-row"><div class="settings-symbol"><i data-lucide="database"></i></div><div class="settings-copy"><strong>Your data stays on this device</strong><p>Transactions and budgets are saved in this browser's LocalStorage.</p></div><span class="status-pill positive">Local storage</span></div><div class="settings-row"><div class="settings-symbol"><i data-lucide="download"></i></div><div class="settings-copy"><strong>Export your transactions</strong><p>Download a CSV copy of your transaction history.</p></div><button class="button button-secondary" id="settingsExportBtn">Export CSV</button></div><div class="settings-row"><div class="settings-symbol"><i data-lucide="flask-conical"></i></div><div class="settings-copy"><strong>Explore demo data</strong><p>Load sample transactions and budgets. This replaces your current data.</p></div><button class="button button-secondary" id="settingsDemoBtn">Load demo data</button></div><div class="settings-row danger-row"><div class="settings-symbol"><i data-lucide="trash-2"></i></div><div class="settings-copy"><strong>Clear all data</strong><p>Permanently remove all transactions and budgets from this browser.</p></div><button class="button button-danger" id="clearDataBtn">Clear data</button></div></article>
+          <p class="settings-note">ExpenseFlow is a portfolio demonstration, not a bank or regulated financial service. No bank accounts are connected.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="overlay hidden" id="modalOverlay">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="transactionModalTitle">
+      <div class="modal-heading"><div><div class="eyebrow">KEEP YOUR RECORDS UP TO DATE</div><h2 id="transactionModalTitle">Add transaction</h2><p>Enter the details of your money movement.</p></div><button class="icon-button" id="closeTransactionModal" aria-label="Close"><i data-lucide="x"></i></button></div>
+      <form id="transactionForm">
+        <input type="hidden" id="transactionId">
+        <div class="form-row"><label>Transaction type<div class="type-toggle"><label class="type-option selected" id="expenseOption"><input type="radio" name="transactionType" value="expense" checked><i data-lucide="arrow-up-right"></i> Expense</label><label class="type-option" id="incomeOption"><input type="radio" name="transactionType" value="income"><i data-lucide="arrow-down-left"></i> Income</label></div></label></div>
+        <div class="form-grid"><label class="field full-field">Title<input id="transactionTitle" type="text" placeholder="e.g. Grocery shopping" maxlength="60" required></label><label class="field">Amount (₹)<div class="amount-input"><span>₹</span><input id="transactionAmount" type="number" min="0.01" max="100000000" step="0.01" placeholder="0.00" required></div></label><label class="field">Category<select id="transactionCategory" required></select></label><label class="field">Date<input id="transactionDate" type="date" required></label><label class="field full-field">Description <span class="optional-label">Optional</span><textarea id="transactionDescription" rows="2" maxlength="180" placeholder="Add a note..."></textarea></label></div>
+        <div class="modal-actions"><button type="button" class="button button-secondary" id="cancelTransaction">Cancel</button><button type="submit" class="button button-primary" id="saveTransactionBtn"><i data-lucide="check"></i> Save transaction</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="overlay hidden" id="budgetModalOverlay">
+    <section class="modal budget-modal" role="dialog" aria-modal="true" aria-labelledby="budgetModalTitle">
+      <div class="modal-heading"><div><div class="eyebrow">A PLAN FOR EVERY RUPEE</div><h2 id="budgetModalTitle">Set a budget</h2><p>Choose a category and monthly spending limit.</p></div><button class="icon-button" id="closeBudgetModal" aria-label="Close"><i data-lucide="x"></i></button></div>
+      <form id="budgetForm"><input type="hidden" id="budgetOriginalCategory"><label class="field">Category<select id="budgetCategory" required></select></label><label class="field">Monthly limit (₹)<div class="amount-input"><span>₹</span><input id="budgetAmount" type="number" min="1" max="100000000" step="0.01" placeholder="e.g. 5000" required></div></label><div class="modal-actions"><button type="button" class="button button-secondary" id="cancelBudget">Cancel</button><button type="submit" class="button button-primary">Save budget</button></div></form>
+    </section>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <div class="mobile-backdrop hidden" id="mobileBackdrop"></div>
+</body>
+</html>
